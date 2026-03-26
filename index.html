@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ByteLap</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: #0b0f1a;
+    color: white;
+}
+
+/* NAVBAR */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    backdrop-filter: blur(10px);
+    background: rgba(10, 20, 50, 0.6);
+    position: sticky;
+    top: 0;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    font-size: 1.4rem;
+    font-weight: bold;
+}
+
+.logo img {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    margin-right: 10px;
+    border: 2px solid #4facfe;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: white;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: #4facfe;
+}
+
+/* HERO */
+.hero {
+    text-align: center;
+    padding: 120px 20px;
+    background: linear-gradient(135deg, #4facfe, #00f2fe);
+}
+
+.hero h1 {
+    font-size: 3.5rem;
+}
+
+.hero p {
+    margin-top: 15px;
+    font-size: 1.2rem;
+}
+
+/* DESTACADO */
+.destacado {
+    margin: 40px;
+    padding: 30px;
+    border-radius: 15px;
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(10px);
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.destacado:hover {
+    transform: scale(1.02);
+}
+
+.categoria {
+    background: #4facfe;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 0.8rem;
+}
+
+.meta {
+    font-size: 0.8rem;
+    opacity: 0.7;
+    margin-top: 10px;
+}
+
+.extra {
+    display: none;
+    margin-top: 15px;
+}
+
+/* CARDS */
+.main {
+    padding: 40px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    background: rgba(255,255,255,0.05);
+    border-radius: 15px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+}
+
+.card img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+}
+
+.card-content {
+    padding: 15px;
+}
+
+.card h3 {
+    margin: 10px 0;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 30px;
+    background: #05070f;
+    margin-top: 40px;
+}
+
+/* RESPONSIVE */
+.menu-btn {
+    display: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+@media(max-width:768px){
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        background: #0a1f44;
+        position: absolute;
+        top: 70px;
+        right: 20px;
+        padding: 20px;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="logo">
+        <img src="robot.jpg">
+        ByteLap
+    </div>
+
+    <div class="menu-btn" onclick="toggleMenu()">☰</div>
+
+    <ul class="nav-links" id="menu">
+        <li><a href="#">Inicio</a></li>
+        <li><a href="#">Tecnología</a></li>
+        <li><a href="#">Ciencia</a></li>
+        <li><a href="#">Arte</a></li>
+        <li><a href="#">Contacto</a></li>
+    </ul>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+    <h1>ByteLap</h1>
+    <p>Innovación, inteligencia artificial, robots y el futuro de la tecnología</p>
+</div>
+
+<!-- DESTACADO -->
+<div class="destacado" onclick="toggle(this)">
+    <span class="categoria">IA</span>
+    <h2>La revolución de los robots inteligentes</h2>
+    <p class="meta">Juan Pérez · 5 min lectura</p>
+    <div class="extra">
+        La automatización y la inteligencia artificial están cambiando radicalmente el mundo moderno.
+    </div>
+</div>
+
+<!-- TARJETAS -->
+<main class="main">
+<div class="cards">
+
+<article class="card" onclick="toggle(this)">
+<img src="https://images.unsplash.com/photo-1581090700227-1e8c1f0a9a4b">
+<div class="card-content">
+<span class="categoria">Tecnología</span>
+<h3>Automatización avanzada</h3>
+<p>Empresas más eficientes con IA.</p>
+<div class="extra">Procesos optimizados con robots.</div>
+</div>
+</article>
+
+<article class="card" onclick="toggle(this)">
+<img src="https://images.unsplash.com/photo-1581091870627-3a0b0b0b0b0b">
+<div class="card-content">
+<span class="categoria">Robótica</span>
+<h3>Robots humanoides</h3>
+<p>El futuro de la interacción.</p>
+<div class="extra">Robots con emociones simuladas.</div>
+</div>
+</article>
+
+<article class="card" onclick="toggle(this)">
+<img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d">
+<div class="card-content">
+<span class="categoria">IA</span>
+<h3>IA en el hogar</h3>
+<p>Casas inteligentes.</p>
+<div class="extra">Control total desde tu celular.</div>
+</div>
+</article>
+
+<article class="card" onclick="toggle(this)">
+<img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085">
+<div class="card-content">
+<span class="categoria">Futuro</span>
+<h3>Ciudades inteligentes</h3>
+<p>Conectividad total.</p>
+<div class="extra">Sensores y datos en tiempo real.</div>
+</div>
+</article>
+
+</div>
+</main>
+
+<!-- RECIENTES -->
+<main class="main">
+<div class="cards">
+
+<article class="card" onclick="toggle(this)">
+<img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c">
+<div class="card-content">
+<span class="categoria">Ciencia</span>
+<h3>Nanotecnología</h3>
+<p>Innovación microscópica.</p>
+<div class="extra">Impacto en medicina.</div>
+</div>
+</article>
+
+<article class="card" onclick="toggle(this)">
+<img src="https://images.unsplash.com/photo-1518770660439-4636190af475">
+<div class="card-content">
+<span class="categoria">Arte</span>
+<h3>Arte digital</h3>
+<p>Creatividad + IA.</p>
+<div class="extra">Nuevas formas de expresión.</div>
+</div>
+</article>
+
+<article class="card" onclick="toggle(this)">
+<img src="https://images.unsplash.com/photo-1526378722370-3f0f6c4d2c2c">
+<div class="card-content">
+<span class="categoria">Innovación</span>
+<h3>Trabajo del futuro</h3>
+<p>IA + humanos.</p>
+<div class="extra">Nuevos empleos tecnológicos.</div>
+</div>
+</article>
+
+</div>
+</main>
+
+<!-- FOOTER -->
+<footer>
+<p>ByteLap © 2026</p>
+<p>Innovación y futuro tecnológico</p>
+</footer>
+
+<script>
+function toggle(el){
+    let extra = el.querySelector(".extra");
+    extra.style.display = extra.style.display === "block" ? "none" : "block";
+}
+
+function toggleMenu(){
+    document.getElementById("menu").classList.toggle("active");
+}
+</script>
+
+</body>
+</html>
